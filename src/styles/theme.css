@@ -1,0 +1,36 @@
+
+
+@theme {
+  /* Brand */
+  --color-primary: #D63B22;
+  --color-primary-dark: #B32E18;
+  --color-primary-soft: #FBE3DE;
+
+  /* Neutrals */
+  --color-ink: #1E1715;        /* headings */
+  --color-body: #3A322E;       /* body text */
+  --color-muted: #8A7F78;      /* meta text */
+  --color-line: #ECE6E1;       /* dividers */
+  --color-sand: #F2EDE8;       /* inputs, chips */
+  --color-sand-dark: #E5DDD5;  /* inactive icons */
+  --color-cream: #FBF8F5;      /* page background */
+
+  /* Status */
+  --color-success: #1F8A4C;    /* "Open", done steps */
+  --color-star: #F5B82E;
+  --color-accent: #E58A2C;
+
+  /* Restaurant thumbnail tints */
+  --color-tint-peach: #FBDDB8;
+  --color-tint-rose: #F7D0C6;
+  --color-tint-sand: #EFDCC8;
+  --color-tint-honey: #F6C98A;
+
+  /* Fonts → font-display, font-body */
+  --font-display: "Baloo 2", system-ui, sans-serif;
+  --font-body: "Nunito", system-ui, sans-serif;
+
+  /* Radius → rounded-field, rounded-card */
+  --radius-field: 14px;
+  --radius-card: 18px;
+}
