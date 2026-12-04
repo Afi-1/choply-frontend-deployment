@@ -1,1 +1,72 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700&display=swap");
 @import "tailwindcss";
+@import "./styles/theme.css";
+@import "./styles/base.css";
+
+/* ===== Custom theme variables =====*/
+@theme {
+  --color-ch-red: #D63B22;
+  --color-ch-red-dark: #B32E18;
+  --color-ch-red-soft: #FBE3DE;
+  --color-ch-ink: #1E1715;
+  --color-ch-text: #3A322E;
+  --color-ch-muted: #8A7F78;
+  --color-ch-line: #ECE6E1;
+  --color-ch-sand: #F2EDE8;
+  --color-ch-sand-dark: #E5DDD5;
+  --color-ch-cream: #FBF8F5;
+  --color-ch-green: #1F8A4C;
+  --color-ch-amber: #F5B82E;
+  --color-ch-orange: #E58A2C;
+  --color-ch-peach: #FBDDB8;
+  --color-ch-rose: #F7D0C6;
+  --color-ch-tan: #EFDCC8;
+  --color-ch-honey: #F6C98A;
+
+  --font-display: "Baloo 2", system-ui, sans-serif;
+  --font-body: "Nunito", system-ui, sans-serif;
+
+  --radius-ch-sm: 8px;
+  --radius-ch-md: 14px;
+  --radius-ch-lg: 18px;
+}
+
+@layer base {
+  body { font-family: var(--font-body); color: var(--color-ch-text); background: var(--color-ch-cream); }
+  h1, h2, h3 { font-family: var(--font-display); color: var(--color-ch-ink); font-weight: 800; line-height: 1.15; }
+  h1 { font-size: 1.625rem; }
+  h2 { font-size: 1.25rem; }
+  h3 { font-size: .9375rem; font-weight: 700; }
+}
+
+/* ===== Shared pieces used on several pages ===== */
+@layer components {
+  .ch-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    font-weight: 700; padding: 14px 20px; border-radius: var(--radius-ch-md); cursor: pointer; transition: background .14s; }
+  .ch-btn-primary { background: var(--color-ch-red); color: #fff; }
+  .ch-btn-primary:hover { background: var(--color-ch-red-dark); }
+  .ch-btn-sm { padding: 6px 12px; font-size: .8125rem; border-radius: 999px; }
+  .ch-btn:disabled { background: var(--color-ch-sand); color: var(--color-ch-muted); cursor: not-allowed; }
+
+  .ch-chip { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; flex: none;
+    padding: 8px 14px; border-radius: 999px; background: var(--color-ch-sand);
+    color: var(--color-ch-ink); font-weight: 600; font-size: .8125rem; cursor: pointer; }
+  .ch-chip.is-active { background: var(--color-ch-red); color: #fff; }
+
+  .ch-input { width: 100%; padding: 14px 16px; border-radius: var(--radius-ch-md);
+    background: var(--color-ch-sand); color: var(--color-ch-ink); }
+  .ch-input::placeholder { color: var(--color-ch-muted); }
+  .ch-input:focus { outline: 2px solid var(--color-ch-red); background: #fff; }
+
+  .ch-card { background: #fff; border: 1px solid var(--color-ch-line); border-radius: var(--radius-ch-lg); overflow: hidden; }
+
+  .ch-meta { color: var(--color-ch-muted); font-size: .8125rem; }
+  .ch-open { color: var(--color-ch-green); font-weight: 700; }
+  .ch-brand { font-family: var(--font-display); font-weight: 800; color: var(--color-ch-red); font-size: 1.25rem; }
+
+  .ch-qty-btn { width: 26px; height: 26px; border-radius: var(--radius-ch-sm);
+    background: var(--color-ch-sand); color: var(--color-ch-ink); font-weight: 700; }
+
+  .ch-scroll-x { display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; }
+}
