@@ -28,6 +28,13 @@ export async function api<T>(path: string, options: RequestInit = {}): Promise<T
     throw new ApiError(0, "Can't reach the server. Check your connection and try again.")
   }
 
+  // Expired or invalid session: drop the token and send the user to log in.
+  // Only when a token was sent, so a failed login still shows its own error.
+  if (res.status === 401 && token) {
+    localStorage.removeItem('choply_token')
+    window.location.assign('/login')
+  }
+
   if (!res.ok) {
     const body = await res.json().catch(() => null)
     throw new ApiError(res.status, body?.error ?? `Request failed (${res.status})`)
