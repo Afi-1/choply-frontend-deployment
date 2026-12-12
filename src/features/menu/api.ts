@@ -44,6 +44,17 @@ export function updateMenuItemAvailability(
   })
 }
 
+/** True only when the stored token says the signed-in user is an admin. */
 export function hasManagerToken(): boolean {
-  return Boolean(localStorage.getItem('choply_token'))
+  const token = localStorage.getItem('choply_token')
+  if (!token) return false
+
+  try {
+    const payload = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))) as {
+      role?: string
+    }
+    return payload.role === 'admin'
+  } catch {
+    return false
+  }
 }

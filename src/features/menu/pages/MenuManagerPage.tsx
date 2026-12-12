@@ -98,10 +98,10 @@ export default function MenuManagerPage() {
           <p className="text-3xl" aria-hidden="true">
             🔒
           </p>
-          <h2 className="mt-3 text-xl font-black tracking-tight">Admin sign-in required</h2>
+          <h2 className="mt-3 text-xl font-black tracking-tight">Admin access required</h2>
           <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-muted">
-            Only admins can change whether a dish is available. Log in first, then come back to this
-            page.
+            Only admins can change whether a dish is available. Log in with an admin account, then
+            come back to this page.
           </p>
           <Link
             to="/login"
