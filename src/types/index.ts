@@ -28,8 +28,10 @@ export interface MenuItem {        // Marcia
   id: string
   restaurantId: string
   name: string
-  price: number
+  description: string
   category: string
+  price: number
+  image: string
   isAvailable: boolean
 }
 
