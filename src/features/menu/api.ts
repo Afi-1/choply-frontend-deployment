@@ -50,9 +50,13 @@ export function hasManagerToken(): boolean {
   if (!token) return false
 
   try {
-    const payload = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))) as {
-      role?: string
-    }
+    const encoded = token.split('.')[1]
+    if (!encoded) return false
+
+    // JWT payloads are base64url and may drop the padding `atob` expects.
+    const base64 = encoded.replace(/-/g, '+').replace(/_/g, '/')
+    const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), '=')
+    const payload = JSON.parse(atob(padded)) as { role?: string }
     return payload.role === 'admin'
   } catch {
     return false
