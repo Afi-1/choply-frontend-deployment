@@ -47,7 +47,13 @@ npm run dev
 
 ## Screenshots
 
-_Add a few screenshots of the main pages, on desktop and on a phone._
+Restaurant menu with category and availability filters:
+
+![Restaurant menu](docs/screenshots/restaurant-menu.jpeg)
+
+Admin menu availability screen:
+
+![Menu availability manager](docs/screenshots/manager-menu.jpeg)
 
 ## Deployment
 
