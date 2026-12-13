@@ -4,14 +4,12 @@ import { api } from '../../../lib/api'
 import { Chip, Input } from '../../../components/ui'
 import type { HomeData } from '../../../types'
 import RestaurantCard from '../components/RestaurantCard'
-
-const AREAS = ['Legon campus', 'East Legon', 'Okponglo', 'Madina']
-const CUISINES = ['Local', 'Continental', 'Snacks']
+import { AREAS, CUISINES } from '../constants'
 
 export default function HomePage() {
   const navigate = useNavigate()
   const [search, setSearch] = useState('')
-  const [area, setArea] = useState(AREAS[0])
+  const [area, setArea] = useState<string>(AREAS[0])
     // Remember which area the result belongs to, so changing area shows "Loading…" again
   const [result, setResult] = useState<{ area: string; data?: HomeData; error?: string } | null>(null)
 
