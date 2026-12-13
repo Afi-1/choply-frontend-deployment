@@ -1,14 +1,17 @@
-import { useEffect, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { useEffect, useState, type FormEvent } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { api } from '../../../lib/api'
+import { Chip, Input } from '../../../components/ui'
 import type { Restaurant } from '../../../types'
 import RestaurantCard from '../components/RestaurantCard'
+import { AREAS, CUISINES } from '../constants'
 
 export default function RestaurantListPage() {
-  const [searchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams()
   const query = searchParams.toString() // e.g. "q=jollof&cuisine=Local", or "" for all
-  const q = searchParams.get('q')
-  const cuisine = searchParams.get('cuisine')
+  const q = searchParams.get('q') ?? ''
+  const cuisine = searchParams.get('cuisine') ?? ''
+  const area = searchParams.get('area') ?? ''
 
   // Remember which query the result belongs to (same pattern as the Home page)
   const [result, setResult] = useState<{ query: string; restaurants?: Restaurant[]; error?: string } | null>(null)
@@ -25,6 +28,22 @@ export default function RestaurantListPage() {
   const restaurants = loading ? null : result?.restaurants
   const error = loading ? '' : result?.error
 
+  /** Set one filter in the address bar (or remove it when empty); the page reloads by itself. */
+  function setFilter(name: string, value: string) {
+    const next = new URLSearchParams(searchParams)
+    if (value) next.set(name, value)
+    else next.delete(name)
+    setSearchParams(next)
+  }
+
+  function onSearch(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    const text = new FormData(e.currentTarget).get('q')
+    setFilter('q', String(text ?? '').trim())
+  }
+
+  const hasFilters = q || cuisine || area
+
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -32,19 +51,45 @@ export default function RestaurantListPage() {
         {restaurants && <p className="text-sm text-muted">{restaurants.length} found</p>}
       </div>
 
-      {(q || cuisine) && (
-        <p className="text-sm">
-          Showing {cuisine && <strong>{cuisine}</strong>} restaurants{q && <> matching <strong>“{q}”</strong></>}
-          {' · '}
-          <Link to="/restaurants" className="font-semibold text-primary">Clear</Link>
-        </p>
-      )}
+      {/* key={q}: when "Clear" empties q, the box empties too */}
+      <form key={q} onSubmit={onSearch}>
+        <Input search name="q" defaultValue={q} placeholder="Search restaurants by name" />
+      </form>
+
+      <div className="flex gap-2 overflow-x-auto">
+        <Chip active={!cuisine} onClick={() => setFilter('cuisine', '')}>All</Chip>
+        {CUISINES.map((c) => (
+          <Chip key={c} active={cuisine === c} onClick={() => setFilter('cuisine', cuisine === c ? '' : c)}>
+            {c}
+          </Chip>
+        ))}
+      </div>
+
+      <div className="flex flex-wrap items-center gap-3 text-sm">
+        <label className="flex items-center gap-2">
+          Area:
+          <select
+            value={area}
+            onChange={(e) => setFilter('area', e.target.value)}
+            className="rounded border border-line bg-white px-2 py-1"
+          >
+            <option value="">All areas</option>
+            {AREAS.map((a) => <option key={a}>{a}</option>)}
+          </select>
+        </label>
+
+        {hasFilters && (
+          <button type="button" onClick={() => setSearchParams({})} className="font-semibold text-primary">
+            Clear filters
+          </button>
+        )}
+      </div>
 
       {loading && <p className="text-muted">Loading…</p>}
       {error && <p className="text-primary">{error}</p>}
 
       {restaurants && restaurants.length === 0 && (
-        <p className="text-muted">No restaurants match that. Try a different search.</p>
+        <p className="text-muted">No restaurants match that. Try a different search or clear the filters.</p>
       )}
 
       {restaurants && restaurants.length > 0 && (
