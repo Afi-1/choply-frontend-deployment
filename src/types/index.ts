@@ -13,12 +13,12 @@ export interface User {            // Roland
 export interface Restaurant {      // Joseph
   id: string
   name: string
-  description: string
-  address: string
+  description?: string
+  address?: string
   cuisine: 'Local' | 'Continental' | 'Snacks'
   area: string
-  imageUrl: string
-  openingHours: { open: string; close: string }
+  imageUrl?: string
+  openingHours?: { open: string; close: string }
   etaMin: number
   etaMax: number
   isOpen: boolean
@@ -26,8 +26,8 @@ export interface Restaurant {      // Joseph
   rating: number
   ratingCount: number
   deliveryFee: number
-  priceLevel: 1 | 2 | 3
-  phone: string
+  priceLevel?: 1 | 2 | 3
+  phone?: string
 }
 
 export interface HomeData {

@@ -12,16 +12,20 @@ export default function HomePage() {
   const navigate = useNavigate()
   const [search, setSearch] = useState('')
   const [area, setArea] = useState(AREAS[0])
-  const [data, setData] = useState<HomeData | null>(null)
-  const [error, setError] = useState('')
+    // Remember which area the result belongs to, so changing area shows "Loading…" again
+  const [result, setResult] = useState<{ area: string; data?: HomeData; error?: string } | null>(null)
 
   useEffect(() => {
-    setData(null)
-    setError('')
+    let cancelled = false
     api<HomeData>(`/restaurants/home?area=${encodeURIComponent(area)}`)
-      .then(setData)
-      .catch((err) => setError(err.message))
+      .then((data) => { if (!cancelled) setResult({ area, data }) })
+      .catch((err) => { if (!cancelled) setResult({ area, error: err.message }) })
+    return () => { cancelled = true }
   }, [area])
+
+  const loading = result?.area !== area
+  const data = loading ? null : result?.data
+  const error = loading ? '' : result?.error
 
   function onSearch(e: FormEvent) {
     e.preventDefault()
