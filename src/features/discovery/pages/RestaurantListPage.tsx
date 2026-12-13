@@ -4,7 +4,7 @@ import { api } from '../../../lib/api'
 import { Chip, Input } from '../../../components/ui'
 import type { Restaurant } from '../../../types'
 import RestaurantCard from '../components/RestaurantCard'
-import { AREAS, CUISINES } from '../constants'
+import { AREAS, CUISINES, PRICE_LEVELS } from '../constants'
 
 export default function RestaurantListPage() {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -12,6 +12,8 @@ export default function RestaurantListPage() {
   const q = searchParams.get('q') ?? ''
   const cuisine = searchParams.get('cuisine') ?? ''
   const area = searchParams.get('area') ?? ''
+  const priceLevel = searchParams.get('priceLevel') ?? ''
+
 
   // Remember which query the result belongs to (same pattern as the Home page)
   const [result, setResult] = useState<{ query: string; restaurants?: Restaurant[]; error?: string } | null>(null)
@@ -42,7 +44,7 @@ export default function RestaurantListPage() {
     setFilter('q', String(text ?? '').trim())
   }
 
-  const hasFilters = q || cuisine || area
+    const hasFilters = q || cuisine || area || priceLevel
 
   return (
     <div className="space-y-4">
@@ -64,6 +66,20 @@ export default function RestaurantListPage() {
           </Chip>
         ))}
       </div>
+
+            <div className="flex gap-2 overflow-x-auto">
+        <Chip active={!priceLevel} onClick={() => setFilter('priceLevel', '')}>Any price</Chip>
+        {PRICE_LEVELS.map((p) => (
+          <Chip
+            key={p.value}
+            active={priceLevel === p.value}
+            onClick={() => setFilter('priceLevel', priceLevel === p.value ? '' : p.value)}
+          >
+            {p.label}
+          </Chip>
+        ))}
+      </div>
+      
 
       <div className="flex flex-wrap items-center gap-3 text-sm">
         <label className="flex items-center gap-2">

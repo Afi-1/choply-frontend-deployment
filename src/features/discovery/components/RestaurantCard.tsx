@@ -16,8 +16,20 @@ export default function RestaurantCard({ restaurant: r, fromPrice }: Props) {
               {r.isOpen ? `Open · till ${r.closesAt}` : 'Closed'}
             </span>
           </div>
-          <p className="text-sm text-muted">{r.cuisine} · {r.area}</p>
-          <p className="text-sm">{r.etaMin}–{r.etaMax} min · GH₵{r.deliveryFee} delivery</p>
+                    <p className="text-sm text-muted">
+            {r.cuisine} · {r.area}
+            {r.priceLevel && (
+              <span title={['Cheap', 'Mid-priced', 'Pricey'][r.priceLevel - 1]}>
+                {' · '}<span className="font-semibold text-ink">{'₵'.repeat(r.priceLevel)}</span>
+              </span>
+            )}
+          </p>
+          <div className="mt-2 flex flex-wrap gap-2 text-xs font-semibold">
+            <span className="rounded-full bg-sand px-2 py-1">🕒 {r.etaMin}–{r.etaMax} min</span>
+            <span className="rounded-full bg-sand px-2 py-1">
+              🛵 {r.deliveryFee === 0 ? 'Free delivery' : `GH₵${r.deliveryFee} delivery`}
+            </span>
+          </div>
           {fromPrice !== undefined && (
             <p className="mt-1 text-sm font-semibold text-primary">Dishes from GH₵{fromPrice}</p>
           )}
