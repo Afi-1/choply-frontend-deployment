@@ -10,6 +10,7 @@ import { MenuItemCard } from '../components/MenuItemCard'
 import { RestaurantHeader } from '../components/RestaurantHeader'
 import { USE_MOCK } from '../config'
 import type { MenuResponse } from '../types'
+import RestaurantInfo from '../../discovery/components/RestaurantInfo'
 
 function MenuSkeleton() {
   return (
@@ -184,6 +185,8 @@ export default function RestaurantPage() {
               </div>
             </div>
           )}
+
+          <RestaurantInfo restaurant={menu.restaurant} />
 
           <Card className="mt-4 p-4">
             <div className="mb-3 flex items-end justify-between gap-3">
