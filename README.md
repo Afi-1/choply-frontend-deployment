@@ -1,34 +1,37 @@
 # Project title — Frontend
 
-> DCIT 323 group project · Group **G__** · replace everything in _italics_ and delete these quoted notes when you're done.
+> DCIT 323 group project · Group **G_27_** · replace everything in _italics_ and delete these quoted notes when you're done.
 
-_One or two sentences: what your app does and who it's for._
+Choply is a food-delivery web app for students around Legon. Browse restaurants, check what's available on the menu, add food to your cart, place an order and track it to your hall.
 
-**Live site:** _https://…_
-**Backend repo:** _link to your group's backend repo_
-**Backend API (live):** _https://…_
+**Live site:**  _coming soon_
+**Backend repo:**https://github.com/DCIT323-MULTIMEDIA-AND-WEB-DESIGN-26-27/dcit323-project-g27-backend
+**Backend API (live):** _coming soon_
+
 
 ## Team
 
 | Name | Student ID | What I worked on |
 | ---- | ---------- | ---------------- |
-| _Name_ | _ID_ | _e.g. auth pages, dashboard_ |
-| _Name_ | _ID_ | |
-| _Name_ | _ID_ | |
+| Wendy (team lead) | 22392509 | Base setup (styles, layout, routing, shared components), cart and checkout pages |
+| Roland | 22307097 | Log in, sign up and profile pages |
+| Joseph | 22398083 | Home and restaurant discovery pages |
+| Marcia | 22306513 | Restaurant menu page and menu availability manager |
+| Anobea | 22376230 | Order tracking, ratings and reviews pages |
 
 ## Tech stack
 
-_e.g. React + TypeScript (Vite), Tailwind CSS, React Router. List what you actually use._
+React + TypeScript (Vite), Tailwind CSS v4, React Router.
 
 ## Getting started
 
 > These steps are marked. Test them on a fresh clone before the deadline.
 
 ```bash
-git clone <this repo>
-cd <this repo>
+git clone https://github.com/DCIT323-MULTIMEDIA-AND-WEB-DESIGN-26-27/dcit323-project-g27-frontend.git
+cd dcit323-project-g27-frontend
 npm install
-cp .env.example .env   # then fill in the values below
+cp .env.example .env   # on Windows: copy .env.example .env — then set VITE_API_URL 
 npm run dev
 ```
 
@@ -42,8 +45,31 @@ npm run dev
 
 ## Features
 
-- _Sign up / log in_
-- _…_
+- Sign up, log in and manage your profile
+- Browse restaurants around Legon, with search and filters (open now, cuisine, area)
+- View a restaurant's menu by category, with sold-out items marked unavailable
+- Cart: add items, change quantities, see subtotal, delivery fee and total
+- Checkout with hall and room number and phone number
+- Track an order: confirmed → preparing → out for delivery → delivered
+- Rate and review an order after delivery
+- Restaurant menu availability manager
+
+## Project structure
+
+```
+src/
+├── components/ui/      shared Button, Chip, Input, Card
+├── components/layout/  app layout and bottom tab bar
+├── features/           one folder per feature, each owned by one team member
+│   ├── discovery/      Joseph
+│   ├── auth/           Roland
+│   ├── menu/           Marcia
+│   ├── cart/           Wendy
+│   └── delivery/       Anobea
+├── lib/api.ts          every backend call goes through this
+├── styles/             Choply colours and fonts (Tailwind theme)
+└── types/              shared data types
+```
 
 ## Screenshots
 
@@ -62,6 +88,7 @@ _Where it's hosted and how to deploy it (e.g. Vercel, Netlify), including the en
 ---
 
 ## How we work (read this before your first commit)
+
 
 **Your commits are how your contribution is measured.**
 
